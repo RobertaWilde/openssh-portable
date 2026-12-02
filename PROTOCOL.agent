@@ -104,4 +104,34 @@ A SSH_AGENTC_ADD_SMARTCARD_KEY_CONSTRAINED will return SSH_AGENT_SUCCESS
 if any key (plain private or certificate) was successfully loaded, or
 SSH_AGENT_FAILURE if no key was loaded.
 
+4. agent-forward-policy-context@openssh.com forwarding policy context
+
+When OpenSSH's sshd(8) is configured with AgentForwardPolicy, the
+server-side relay for a forwarded agent socket enforces an administrative
+policy over the target hosts and remote commands that may use the
+forwarded keys.  A patched ssh(1) running on the jump host sends the
+following extension as the first agent request on each connection to the
+forwarded agent socket:
+
+	byte		SSH_AGENTC_EXTENSION (27)
+	string		agent-forward-policy-context@openssh.com
+	uint32		version (1)
+	string		target host (destination as specified on the command line)
+	string		remote command string (empty for an interactive shell)
+	string		resolved target host name or address (may be empty)
+
+The extension is consumed by the sshd-side policy filter and is never
+forwarded to the real ssh-agent on the client.  The filter replies with
+SSH_AGENT_SUCCESS once the context has been recorded; policy decisions are
+enforced on subsequent SSH2_AGENTC_SIGN_REQUEST messages, which are either
+forwarded to the real agent or rejected in place with SSH_AGENT_FAILURE
+when the context is outside the configured AgentForwardAllowHosts /
+AgentForwardAllowCommands lists.  All decisions are audited and reported
+via AgentForwardAuditLog and AgentForwardAlertCommand.
+
+A plain ssh-agent that does not recognise the extension replies with
+SSH_AGENT_EXTENSION_FAILURE (28); the ssh client treats this as
+non-fatal and the sshd filter additionally derives context from the peer
+process credentials and command line as a fallback.
+
 $OpenBSD: PROTOCOL.agent,v 1.26 2026/06/02 06:18:27 djm Exp $

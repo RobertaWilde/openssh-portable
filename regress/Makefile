@@ -106,6 +106,7 @@ LTESTS= 	connect \
 		knownhosts \
 		knownhosts-command \
 		agent-restrict \
+		agent-fwd-policy \
 		hostbased \
 		password \
 		kbdint \

@@ -67,6 +67,20 @@ int	ssh_agent_bind_hostkey(int sock, const struct sshkey *key,
     const struct sshbuf *session_id, const struct sshbuf *signature,
     int forwarding);
 
+/*
+ * Agent-forward policy context extension.  A patched ssh(1) sends this
+ * over a forwarded agent socket to tell the sshd-side policy filter which
+ * target host and remote command the upcoming key operations belong to.
+ * The sshd filter consumes the extension; ordinary agents reject it.
+ */
+#define AGENT_FWD_POLICY_EXT		"agent-forward-policy-context@openssh.com"
+#define AGENT_FWD_POLICY_EXT_VERSION	1u
+
+int	ssh_agent_send_policy_context(int sock, const char *host,
+    const char *command, const char *resolved);
+void	ssh_agent_set_policy_command(const char *command);
+const char *ssh_agent_policy_command(void);
+
 int	ssh_agent_query_extensions(int sock, char ***exts);
 
 /* Messages for the authentication agent connection. */

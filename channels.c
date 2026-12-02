@@ -84,6 +84,7 @@
 #include "pathnames.h"
 #include "match.h"
 #include "utf8.h"
+#include "agentpolicy.h"
 
 /* XXX remove once we're satisfied there's no lurking bugs */
 /* #define DEBUG_CHANNEL_POLL 1 */
@@ -2334,6 +2335,13 @@ channel_post_auth_listener(struct ssh *ssh, Channel *c)
 	    SSH_CHANNEL_OPENING, newsock, newsock, -1,
 	    c->local_window_max, c->local_maxpacket,
 	    0, "accepted auth socket", 1);
+	/*
+	 * Enforce the sshd_config agent-forwarding policy (target host /
+	 * command boundaries, audit and alerting) on this agent connection.
+	 * This is a no-op unless AgentForwardPolicy is enabled for the
+	 * session that owns the listener.
+	 */
+	agent_fwd_attach(ssh, nc);
 	open_preamble(ssh, __func__, nc,
 	    c->agent_new ? "agent-connect" : "auth-agent@openssh.com");
 	if ((r = sshpkt_send(ssh)) != 0)

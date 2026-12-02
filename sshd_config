@@ -85,6 +85,14 @@ AuthorizedKeysFile	.ssh/authorized_keys
 #UsePAM no
 
 #AllowAgentForwarding yes
+# Agent forwarding policy boundary (see sshd_config(5) and
+# AGENT_FORWARD_POLICY.md).  Default is off (upstream behaviour).
+#AgentForwardPolicy enforce
+#AgentForwardAllowHosts app-*.example.com,web-01
+#AgentForwardAllowCommands uptime
+#AgentForwardAllowCommands "systemctl status *"
+#AgentForwardAuditLog /var/log/ssh-agent-forward-policy.jsonl
+#AgentForwardAlertCommand /usr/local/bin/afp-alert.sh
 #AllowTcpForwarding yes
 #GatewayPorts no
 #X11Forwarding no

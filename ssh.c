@@ -1509,6 +1509,18 @@ main(int ac, char **av)
 			fatal_fr(r, "buffer error");
 	}
 
+	/*
+	 * Publish the exact command string this client will request on the
+	 * remote session so the agent-forward policy filter on a jump host
+	 * can attribute the upcoming key use to it.
+	 */
+	{
+		char *policy_command = sshbuf_dup_string(command);
+
+		ssh_agent_set_policy_command(policy_command);
+		free(policy_command);
+	}
+
 	if (options.control_path != NULL) {
 		cp = tilde_expand_filename(options.control_path, getuid());
 		free(options.control_path);

@@ -84,6 +84,7 @@
 #include "serverloop.h"
 #include "canohost.h"
 #include "session.h"
+#include "agentpolicy.h"
 #ifdef GSSAPI
 #include "ssh-gss.h"
 #endif
@@ -217,6 +218,13 @@ auth_input_request_forwarding(struct ssh *ssh, struct passwd *pw, int agent_new)
 	    0, "auth socket", 1);
 	nc->path = xstrdup(auth_sock_name);
 	nc->agent_new = agent_new;
+	/*
+	 * Build the per-session agent-forwarding policy snapshot from the
+	 * Match-resolved options.  Accepted agent connections get a filter
+	 * that enforces target-host/command boundaries and records use.
+	 */
+	agent_fwd_session_init(&options, pw->pw_name, pw->pw_dir,
+	    ssh_remote_ipaddr(ssh));
 	return 1;
 
  authsock_err:

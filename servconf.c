@@ -59,6 +59,7 @@
 #include "ssherr.h"
 #include "hostfile.h"
 #include "auth.h"
+#include "agentpolicy.h"
 #include "myproposal.h"
 #include "digest.h"
 #include "version.h"
@@ -460,6 +461,8 @@ fill_default_server_options(ServerOptions *options)
 	CLEAR_ON_NONE(options->host_key_agent);
 	CLEAR_ON_NONE(options->per_source_penalty_exempt);
 	CLEAR_ON_NONE(options->agent_socket_path);
+	CLEAR_ON_NONE(options->agent_fwd_audit_log);
+	CLEAR_ON_NONE(options->agent_fwd_alert_command);
 
 	for (i = 0; i < options->num_host_key_files; i++)
 		CLEAR_ON_NONE(options->host_key_files[i]);
@@ -1130,6 +1133,21 @@ static const struct multistate multistate_warnweakcrypto[] = {
 	{ NULL, -1 }
 };
 
+static const struct multistate multistate_agentfwdpolicy[] = {
+	{ "off",			AGENT_FWD_POLICY_OFF },
+	{ "no",				AGENT_FWD_POLICY_OFF },
+	{ "false",			AGENT_FWD_POLICY_OFF },
+	{ "0",				AGENT_FWD_POLICY_OFF },
+	{ "audit",			AGENT_FWD_POLICY_AUDIT },
+	{ "log",			AGENT_FWD_POLICY_AUDIT },
+	{ "enforce",			AGENT_FWD_POLICY_ENFORCE },
+	{ "yes",			AGENT_FWD_POLICY_ENFORCE },
+	{ "on",				AGENT_FWD_POLICY_ENFORCE },
+	{ "true",			AGENT_FWD_POLICY_ENFORCE },
+	{ "1",				AGENT_FWD_POLICY_ENFORCE },
+	{ NULL, -1 }
+};
+
 static int
 process_server_config_line_depth(ServerOptions *options, char *line,
     const char *filename, int linenum, int *activep,
@@ -1715,6 +1733,55 @@ process_server_config_line_depth(ServerOptions *options, char *line,
 			}
 		} else if (strcmp(arg, "none") != 0)
 			fatal("%s line %d: invalid path.", filename, linenum);
+		if (*activep && *charptr == NULL)
+			*charptr = xstrdup(arg);
+		break;
+
+	case sAgentForwardPolicy:
+		intptr = &options->agent_fwd_policy;
+		multistate_ptr = multistate_agentfwdpolicy;
+		goto parse_multistate;
+
+	case sAgentForwardAllowHosts:
+		chararrayptr = &options->agent_fwd_allow_hosts;
+		uintptr = &options->num_agent_fwd_allow_hosts;
+		goto parse_agentfwd_patterns;
+
+	case sAgentForwardAllowCommands:
+		chararrayptr = &options->agent_fwd_allow_commands;
+		uintptr = &options->num_agent_fwd_allow_commands;
+ parse_agentfwd_patterns:
+		while ((arg = argv_next(&ac, &av)) != NULL) {
+			if (*arg == '\0')
+				fatal("%s line %d: empty %s pattern",
+				    filename, linenum, keyword);
+			found = 1;
+			if (!*activep)
+				continue;
+			opt_array_append(filename, linenum, keyword,
+			    chararrayptr, uintptr, arg);
+		}
+		if (!found)
+			fatal("%s line %d: no %s specified",
+			    filename, linenum, keyword);
+		break;
+
+	case sAgentForwardAuditLog:
+		charptr = &options->agent_fwd_audit_log;
+		arg = argv_next(&ac, &av);
+		if (!arg || *arg == '\0')
+			fatal("%s line %d: missing audit log path.",
+			    filename, linenum);
+		if (*activep && *charptr == NULL)
+			*charptr = derelativise_path(arg);
+		break;
+
+	case sAgentForwardAlertCommand:
+		charptr = &options->agent_fwd_alert_command;
+		arg = argv_next(&ac, &av);
+		if (!arg || *arg == '\0')
+			fatal("%s line %d: missing alert command.",
+			    filename, linenum);
 		if (*activep && *charptr == NULL)
 			*charptr = xstrdup(arg);
 		break;
@@ -4197,6 +4264,8 @@ fmt_intarg(ServerOpCodes code, int val)
 		return fmt_multistate_int(val, multistate_keepalives);
 	case sWarnWeakCrypto:
 		return fmt_multistate_int(val, multistate_warnweakcrypto);
+	case sAgentForwardPolicy:
+		return fmt_multistate_int(val, multistate_agentfwdpolicy);
 	case sFingerprintHash:
 		return ssh_digest_alg_name(val);
 	default:
@@ -4426,6 +4495,9 @@ dump_config(ServerOptions *o)
 	dump_cfg_string(sSshdAuthPath, o->sshd_auth_path);
 	dump_cfg_string(sPerSourcePenaltyExemptList, o->per_source_penalty_exempt);
 	dump_cfg_string(sAgentSocketPath, o->agent_socket_path);
+	dump_cfg_fmtint(sAgentForwardPolicy, o->agent_fwd_policy);
+	dump_cfg_string(sAgentForwardAuditLog, o->agent_fwd_audit_log);
+	dump_cfg_string(sAgentForwardAlertCommand, o->agent_fwd_alert_command);
 
 	/* string arguments requiring a lookup */
 	dump_cfg_string(sLogLevel, log_level_name(o->log_level));
@@ -4443,6 +4515,10 @@ dump_config(ServerOptions *o)
 	dump_cfg_strarray(sDenyUsers, o->num_deny_users, o->deny_users);
 	dump_cfg_strarray(sAllowGroups, o->num_allow_groups, o->allow_groups);
 	dump_cfg_strarray(sDenyGroups, o->num_deny_groups, o->deny_groups);
+	dump_cfg_strarray(sAgentForwardAllowHosts,
+	    o->num_agent_fwd_allow_hosts, o->agent_fwd_allow_hosts);
+	dump_cfg_strarray(sAgentForwardAllowCommands,
+	    o->num_agent_fwd_allow_commands, o->agent_fwd_allow_commands);
 	dump_cfg_strarray(sAcceptEnv, o->num_accept_env, o->accept_env);
 	dump_cfg_strarray(sSetEnv, o->num_setenv, o->setenv);
 	dump_cfg_strarray_oneline(sAuthenticationMethods,

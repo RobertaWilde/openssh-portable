@@ -1655,6 +1655,16 @@ get_agent_identities(struct ssh *ssh, int *agent_fdp,
 			debug_f("bound agent to hostkey");
 		else
 			debug2_fr(r, "ssh_agent_bind_hostkey");
+		/*
+		 * Declare this hop's target host and command to an
+		 * sshd-side agent-forwarding policy filter, if present.
+		 * Failure (e.g. a plain agent without the extension) is
+		 * non-fatal; peer-process metadata is used as fallback.
+		 */
+		if ((r = ssh_agent_send_policy_context(agent_fd,
+		    options.host_arg, ssh_agent_policy_command(),
+		    options.hostname)) != 0)
+			debug2_fr(r, "ssh_agent_send_policy_context");
 	}
 
 	if ((r = ssh_fetch_identitylist(agent_fd, &idlist)) != 0) {

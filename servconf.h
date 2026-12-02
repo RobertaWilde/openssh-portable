@@ -242,6 +242,11 @@ SSHCONF_STRING(sshd_session_path, SshdSessionPath, SSHCFG_GLOBAL, SSHCFG_COPY_NO
 SSHCONF_STRING(sshd_auth_path, SshdAuthPath, SSHCFG_GLOBAL, SSHCFG_COPY_NONE) \
 SSHCONF_INTFLAG(refuse_connection, RefuseConnection, SSHCFG_ALL, 0, SSHCFG_COPY_MATCH) \
 SSHCONF_STRING(agent_socket_path, AgentSocketPath, SSHCFG_ALL, SSHCFG_COPY_MATCH) \
+SSHCONF_INT(agent_fwd_policy, AgentForwardPolicy, SSHCFG_ALL, multistate_agentfwdpolicy, AGENT_FWD_POLICY_OFF, SSHCFG_COPY_MATCH) \
+SSHCONF_STRARRAY(agent_fwd_allow_hosts, num_agent_fwd_allow_hosts, AgentForwardAllowHosts, SSHCFG_ALL, SSHCFG_COPY_MATCH) \
+SSHCONF_STRARRAY(agent_fwd_allow_commands, num_agent_fwd_allow_commands, AgentForwardAllowCommands, SSHCFG_ALL, SSHCFG_COPY_MATCH) \
+SSHCONF_STRING(agent_fwd_audit_log, AgentForwardAuditLog, SSHCFG_ALL, SSHCFG_COPY_MATCH) \
+SSHCONF_STRING(agent_fwd_alert_command, AgentForwardAlertCommand, SSHCFG_ALL, SSHCFG_COPY_MATCH) \
 SSHCONF_INT(warn_weak_crypto, WarnWeakCrypto, SSHCFG_GLOBAL, multistate_warnweakcrypto, 1, SSHCFG_COPY_NONE)
 
 #define SSHD_CONFIG_ENTRIES_LEGACY \

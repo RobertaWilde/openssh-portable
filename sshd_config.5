@@ -97,6 +97,141 @@ Valid arguments are
 (use IPv4 only), or
 .Cm inet6
 (use IPv6 only).
+.It Cm AgentForwardPolicy
+Controls the server-side policy boundary for keys used through a
+forwarded
+.Xr ssh-agent 1
+socket (see
+.Cm AllowAgentForwarding ) .
+The argument must be one of
+.Cm off ,
+.Cm audit ,
+or
+.Cm enforce
+(the default is
+.Cm off ,
+which preserves the historical behaviour of unmediated agent
+forwarding).
+.Pp
+When set to
+.Cm audit ,
+every agent connection and key signing request is evaluated against
+.Cm AgentForwardAllowHosts
+and
+.Cm AgentForwardAllowCommands ;
+decisions are recorded and
+.Cm AgentForwardAlertCommand
+is invoked for would-be violations, but requests are always relayed.
+When set to
+.Cm enforce ,
+out-of-policy signing requests are refused with an agent failure and
+never reach the real agent; the requesting SSH authentication fails.
+All decisions are written as JSON Lines to
+.Cm AgentForwardAuditLog
+and mirrored to the ordinary
+.Xr sshd 8
+log.
+.Pp
+The target host and remote command context for an agent connection is
+taken from an
+.Cm agent-forward-policy-context@openssh.com
+agent extension sent by a patched
+.Xr ssh 1
+before any key operation.
+For clients that do not send the extension,
+.Xr sshd 8
+falls back to the peer process credentials and argument vector
+(\c
+.Dv SO_PEERCRED
+and
+.Pa /proc/<pid>/cmdline ) ;
+agent connections from clients that cannot be identified as an
+.Xr ssh 1
+hop are treated as having no context and are denied in
+.Cm enforce
+mode when rules are configured.
+The policy is evaluated per accepted agent connection, i.e. per
+second-hop
+.Xr ssh 1
+invocation on the jump host.
+This directive is supported inside
+.Cm Match
+blocks.
+.It Cm AgentForwardAllowHosts
+Specifies a comma- or whitespace-separated list of host name patterns
+that a forwarded agent may be used for, matched against the target
+host name supplied by the second-hop client (and, when available,
+its resolved address).
+Patterns use the same glob and
+.Cm !\&negation
+rules as
+.Cm AllowUsers .
+The directive may be repeated to accumulate patterns.
+If no
+.Cm AgentForwardAllowHosts
+rules are configured, the host dimension is not restricted.
+This directive is supported inside
+.Cm Match
+blocks; a
+.Cm Match
+block that sets the directive replaces the inherited list for the
+matched connection.
+.It Cm AgentForwardAllowCommands
+Specifies a comma- or whitespace-separated list of glob patterns
+matched against the exact remote command string of the second-hop
+session (the command arguments joined with single spaces, as sent in
+the SSH exec request).
+Commands containing spaces must be quoted, e.g.\&
+.Cm AgentForwardAllowCommands Li "uptime" Li "systemctl status *" .
+An empty command (interactive shell) never matches a non-empty command
+allowlist.
+The directive may be repeated to accumulate patterns.
+If no
+.Cm AgentForwardAllowCommands
+rules are configured, the command dimension is not restricted.
+This directive is supported inside
+.Cm Match
+blocks.
+.It Cm AgentForwardAuditLog
+Specifies the path of a JSON Lines file that receives one record per
+agent connection, policy context evaluation and key signing request,
+including timestamp, user, source address, context source, target host,
+command, peer process credentials and command line, key type and
+fingerprint, decision and reason.
+The file is created with mode
+.Li 0600
+and appended to; an absolute path is recommended.
+If not specified, records are only sent to the ordinary
+.Xr sshd 8
+log via syslog.
+.It Cm AgentForwardAlertCommand
+Specifies a shell command (run via
+.Pa /bin/sh -c )
+invoked once per agent connection when a policy violation is observed
+(in both
+.Cm audit
+and
+.Cm enforce
+modes).
+The command receives the event context through environment variables:
+.Ev AFP_EVENT ,
+.Ev AFP_POLICY_MODE ,
+.Ev AFP_USER ,
+.Ev AFP_SOURCE_IP ,
+.Ev AFP_CONTEXT_SOURCE ,
+.Ev AFP_TARGET_HOST ,
+.Ev AFP_RESOLVED_HOST ,
+.Ev AFP_COMMAND ,
+.Ev AFP_PEER_UID ,
+.Ev AFP_PEER_PID ,
+.Ev AFP_PEER_COMM ,
+.Ev AFP_KEY_TYPE ,
+.Ev AFP_KEY_FINGERPRINT ,
+.Ev AFP_REASON ,
+and
+.Ev AFP_AUDIT_LOG .
+The alert runs as the authenticated session user; point it at a
+privileged helper or log shipper if elevated delivery is required.
 .It Cm AgentSocketPath
 Specifies the filesystem path used for forwarded
 .Xr ssh-agent 1

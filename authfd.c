@@ -774,6 +774,56 @@ ssh_agent_bind_hostkey(int sock, const struct sshkey *key,
 	return r;
 }
 
+/*
+ * Send the agent-forward policy context for the current ssh hop.  The
+ * sshd-side policy filter intercepts AGENT_FWD_POLICY_EXT and consumes the
+ * message; an ordinary agent (or the agent on the operator's laptop for
+ * the outer hop) does not know the extension and returns a failure, which
+ * the caller logs at debug level and ignores.
+ */
+int
+ssh_agent_send_policy_context(int sock, const char *host,
+    const char *command, const char *resolved)
+{
+	struct sshbuf *msg;
+	int r;
+
+	if ((msg = sshbuf_new()) == NULL)
+		return SSH_ERR_ALLOC_FAIL;
+	if ((r = sshbuf_put_u8(msg, SSH_AGENTC_EXTENSION)) != 0 ||
+	    (r = sshbuf_put_cstring(msg, AGENT_FWD_POLICY_EXT)) != 0 ||
+	    (r = sshbuf_put_u32(msg, AGENT_FWD_POLICY_EXT_VERSION)) != 0 ||
+	    (r = sshbuf_put_cstring(msg, host != NULL ? host : "")) != 0 ||
+	    (r = sshbuf_put_cstring(msg, command != NULL ? command : "")) != 0 ||
+	    (r = sshbuf_put_cstring(msg, resolved != NULL ? resolved : "")) != 0)
+		goto out;
+	r = ssh_request_reply_decode(sock, msg);
+ out:
+	sshbuf_free(msg);
+	return r;
+}
+
+/*
+ * Command string of the ssh invocation currently authenticating, set by
+ * ssh(1) from the command line / RemoteCommand so the policy context
+ * reports exactly the command that will be executed on the next hop.
+ */
+static char *agent_policy_command;
+
+void
+ssh_agent_set_policy_command(const char *command)
+{
+	free(agent_policy_command);
+	agent_policy_command = (command != NULL && *command != '\0') ?
+	    xstrdup(command) : NULL;
+}
+
+const char *
+ssh_agent_policy_command(void)
+{
+	return agent_policy_command != NULL ? agent_policy_command : "";
+}
+
 /* Queries supported extension request types */
 int
 ssh_agent_query_extensions(int sock, char ***exts)
