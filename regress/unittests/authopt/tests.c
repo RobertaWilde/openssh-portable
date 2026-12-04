@@ -291,6 +291,7 @@ test_cert_parse(void)
 {
 	struct sshkey *cert;
 	struct sshauthopt *opts, *expected;
+	char reason[256];
 
 #define CHECK_SUCCESS_AND_CLEANUP() \
 	do { \
@@ -371,6 +372,24 @@ test_cert_parse(void)
 	FAIL_TEST("bad_sourceaddr");
 	FAIL_TEST("unknown_critical");
 #undef FAIL_TEST
+
+	TEST_START("sshauthopt_from_cert unknown_critical reason");
+	cert = load_key("unknown_critical.cert");
+	opts = sshauthopt_from_cert_ext(cert, reason, sizeof(reason));
+	ASSERT_PTR_EQ(opts, NULL);
+	ASSERT_PTR_NE(strstr(reason,
+	    "Unsupported critical certificate option"), NULL);
+	ASSERT_PTR_NE(strstr(reason, "\"blah\""), NULL);
+	sshkey_free(cert);
+	TEST_DONE();
+
+	TEST_START("sshauthopt_from_cert host reason");
+	cert = load_key("host.cert");
+	opts = sshauthopt_from_cert_ext(cert, reason, sizeof(reason));
+	ASSERT_PTR_EQ(opts, NULL);
+	ASSERT_PTR_NE(strstr(reason, "not a user certificate"), NULL);
+	sshkey_free(cert);
+	TEST_DONE();
 }
 
 static void

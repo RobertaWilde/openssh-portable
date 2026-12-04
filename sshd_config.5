@@ -2075,6 +2075,20 @@ listed in the certificate's principals list.
 Note that certificates that lack a list of principals will not be permitted
 for authentication using
 .Cm TrustedUserCAKeys .
+.Pp
+User certificates are subject to the constraints asserted by the CA:
+.Xr sshd 8
+requires a user certificate (not a host certificate), checks that the
+current time is within the certificate's validity interval, requires the
+authenticated user or an entry from
+.Cm AuthorizedPrincipalsFile
+or
+.Cm AuthorizedPrincipalsCommand
+to match the certificate's principals list, and rejects certificates
+containing unsupported critical options.
+A certificate that fails one of these checks is refused even when its CA
+signature is valid, and the reason for the refusal is recorded in the
+system log and the authentication debug output.
 For more details on certificates, see the CERTIFICATES section in
 .Xr ssh-keygen 1 .
 .It Cm UnusedConnectionTimeout

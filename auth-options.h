@@ -96,6 +96,12 @@ struct sshauthopt *sshauthopt_parse(const char *s, const char **errstr);
  * Returns options on success or NULL on failure.
  */
 struct sshauthopt *sshauthopt_from_cert(struct sshkey *k);
+/*
+ * As above, but records a human-readable rejection reason in "reason" on
+ * failure.
+ */
+struct sshauthopt *sshauthopt_from_cert_ext(struct sshkey *k,
+    char *reason, size_t reasonlen);
 
 /*
  * Merge key options.

@@ -72,7 +72,7 @@ dup_strings(char ***dstp, size_t *ndstp, char **src, size_t nsrc)
 #define OPTIONS_EXTENSIONS	2
 static int
 cert_option_list(struct sshauthopt *opts, struct sshbuf *oblob,
-    u_int which, int crit)
+    u_int which, int crit, char *reason, size_t reasonlen)
 {
 	char *command, *allowed;
 	char *name = NULL;
@@ -82,6 +82,10 @@ cert_option_list(struct sshauthopt *opts, struct sshbuf *oblob,
 
 	if ((c = sshbuf_fromb(oblob)) == NULL) {
 		error_f("sshbuf_fromb failed");
+		if (reason != NULL && reasonlen != 0)
+			(void)snprintf(reason, reasonlen,
+			    "Certificate %s are malformed",
+			    crit ? "critical options" : "extensions");
 		goto out;
 	}
 
@@ -91,6 +95,10 @@ cert_option_list(struct sshauthopt *opts, struct sshbuf *oblob,
 		if ((r = sshbuf_get_cstring(c, &name, NULL)) != 0 ||
 		    (r = sshbuf_froms(c, &data)) != 0) {
 			error_r(r, "Unable to parse certificate options");
+			if (reason != NULL && reasonlen != 0)
+				(void)snprintf(reason, reasonlen,
+				    "Certificate %s are malformed",
+				    crit ? "critical options" : "extensions");
 			goto out;
 		}
 		debug3("found certificate option \"%.100s\" len %zu",
@@ -128,11 +136,21 @@ cert_option_list(struct sshauthopt *opts, struct sshbuf *oblob,
 				    NULL)) != 0) {
 					error_r(r, "Unable to parse \"%s\" "
 					    "section", name);
+					if (reason != NULL && reasonlen != 0)
+						(void)snprintf(reason, reasonlen,
+						    "Certificate critical option "
+						    "\"%.100s\" is malformed",
+						    name);
 					goto out;
 				}
 				if (opts->force_command != NULL) {
 					error("Certificate has multiple "
 					    "force-command options");
+					if (reason != NULL && reasonlen != 0)
+						(void)snprintf(reason, reasonlen,
+						    "Certificate contains "
+						    "multiple force-command "
+						    "critical options");
 					free(command);
 					goto out;
 				}
@@ -143,11 +161,21 @@ cert_option_list(struct sshauthopt *opts, struct sshbuf *oblob,
 				    NULL)) != 0) {
 					error_r(r, "Unable to parse \"%s\" "
 					    "section", name);
+					if (reason != NULL && reasonlen != 0)
+						(void)snprintf(reason, reasonlen,
+						    "Certificate critical option "
+						    "\"%.100s\" is malformed",
+						    name);
 					goto out;
 				}
 				if (opts->required_from_host_cert != NULL) {
 					error("Certificate has multiple "
 					    "source-address options");
+					if (reason != NULL && reasonlen != 0)
+						(void)snprintf(reason, reasonlen,
+						    "Certificate contains "
+						    "multiple source-address "
+						    "critical options");
 					free(allowed);
 					goto out;
 				}
@@ -155,6 +183,10 @@ cert_option_list(struct sshauthopt *opts, struct sshbuf *oblob,
 				if (addr_match_cidr_list(NULL, allowed) == -1) {
 					error("Certificate source-address "
 					    "contents invalid");
+					if (reason != NULL && reasonlen != 0)
+						(void)snprintf(reason, reasonlen,
+						    "Certificate source-address "
+						    "critical option is invalid");
 					free(allowed);
 					goto out;
 				}
@@ -167,6 +199,10 @@ cert_option_list(struct sshauthopt *opts, struct sshbuf *oblob,
 			if (crit) {
 				error("Certificate critical option \"%s\" "
 				    "is not supported", name);
+				if (reason != NULL && reasonlen != 0)
+					(void)snprintf(reason, reasonlen,
+					    "Unsupported critical certificate "
+					    "option \"%.100s\"", name);
 				goto out;
 			} else if (nunsupported++ == 0) {
 				/*
@@ -179,6 +215,11 @@ cert_option_list(struct sshauthopt *opts, struct sshbuf *oblob,
 		} else if (sshbuf_len(data) != 0) {
 			error("Certificate option \"%s\" corrupt "
 			    "(extra data)", name);
+			if (reason != NULL && reasonlen != 0)
+				(void)snprintf(reason, reasonlen,
+				    "Certificate %s option \"%.100s\" "
+				    "contains extra data",
+				    crit ? "critical" : "extension", name);
 			goto out;
 		}
 		free(name);
@@ -507,30 +548,45 @@ fail:
 }
 
 struct sshauthopt *
-sshauthopt_from_cert(struct sshkey *k)
+sshauthopt_from_cert_ext(struct sshkey *k, char *reason, size_t reasonlen)
 {
 	struct sshauthopt *ret;
 
+	if (reason != NULL && reasonlen != 0) {
+		(void)snprintf(reason, reasonlen,
+		    "Invalid certificate options");
+	}
 	if (k == NULL || !sshkey_type_is_cert(k->type) || k->cert == NULL ||
-	    k->cert->type != SSH2_CERT_TYPE_USER)
+	    k->cert->type != SSH2_CERT_TYPE_USER) {
+		if (reason != NULL && reasonlen != 0)
+			(void)snprintf(reason, reasonlen,
+			    "Certificate purpose constraint failed: not a "
+			    "user certificate");
 		return NULL;
+	}
 
 	if ((ret = sshauthopt_new()) == NULL)
 		return NULL;
 
 	/* Handle options and critical extensions separately */
 	if (cert_option_list(ret, k->cert->critical,
-	    OPTIONS_CRITICAL, 1) == -1) {
+	    OPTIONS_CRITICAL, 1, reason, reasonlen) == -1) {
 		sshauthopt_free(ret);
 		return NULL;
 	}
 	if (cert_option_list(ret, k->cert->extensions,
-	    OPTIONS_EXTENSIONS, 0) == -1) {
+	    OPTIONS_EXTENSIONS, 0, reason, reasonlen) == -1) {
 		sshauthopt_free(ret);
 		return NULL;
 	}
 	/* success */
 	return ret;
+}
+
+struct sshauthopt *
+sshauthopt_from_cert(struct sshkey *k)
+{
+	return sshauthopt_from_cert_ext(k, NULL, 0);
 }
 
 /*

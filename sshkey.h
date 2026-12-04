@@ -221,6 +221,8 @@ int	 sshkey_cert_check_authority(const struct sshkey *, int, int,
     uint64_t, const char *, const char **);
 int	 sshkey_cert_check_authority_now(const struct sshkey *, int, int,
     const char *, const char **);
+int	 sshkey_cert_check_authority_now_ext(const struct sshkey *, int, int,
+    const char *, char *, size_t);
 int	 sshkey_cert_check_host(const struct sshkey *, const char *,
     const char *, const char **);
 size_t	 sshkey_format_cert_validity(const struct sshkey_cert *,

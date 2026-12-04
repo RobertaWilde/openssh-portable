@@ -2434,40 +2434,83 @@ sshkey_certify(struct sshkey *k, struct sshkey *ca, const char *alg,
 	    default_key_sign, NULL);
 }
 
-int
-sshkey_cert_check_authority(const struct sshkey *k,
-    int want_host, int wildcard_pattern, uint64_t verify_time,
-    const char *name, const char **reason)
+static int
+cert_check_authority(const struct sshkey *k, int want_host,
+    int wildcard_pattern, uint64_t verify_time, const char *name,
+    const char **reason, char *reasonbuf, size_t reasonlen)
 {
 	u_int i, principal_matches;
+	char verify_time_s[64], valid_after_s[64], valid_before_s[64];
 
-	if (reason == NULL)
+	if (reason == NULL && (reasonbuf == NULL || reasonlen == 0))
 		return SSH_ERR_INVALID_ARGUMENT;
+	if (reasonbuf != NULL && reasonlen != 0)
+		reasonbuf[0] = '\0';
+	format_absolute_time(verify_time, verify_time_s, sizeof(verify_time_s));
+	format_absolute_time(k == NULL || k->cert == NULL ?
+	    0 : k->cert->valid_after,
+	    valid_after_s, sizeof(valid_after_s));
+	format_absolute_time(k == NULL || k->cert == NULL ?
+	    0 : k->cert->valid_before,
+	    valid_before_s, sizeof(valid_before_s));
 	if (!sshkey_is_cert(k)) {
-		*reason = "Key is not a certificate";
+		if (reasonbuf != NULL && reasonlen != 0)
+			(void)snprintf(reasonbuf, reasonlen,
+			    "Certificate constraint failed: key is not a certificate");
+		else
+			*reason = "Key is not a certificate";
 		return SSH_ERR_KEY_CERT_INVALID;
 	}
 	if (want_host) {
 		if (k->cert->type != SSH2_CERT_TYPE_HOST) {
-			*reason = "Certificate invalid: not a host certificate";
+			if (reasonbuf != NULL && reasonlen != 0)
+				(void)snprintf(reasonbuf, reasonlen,
+				    "Certificate purpose constraint failed: "
+				    "host authentication requires a host "
+				    "certificate, but a user certificate was presented");
+			else
+				*reason = "Certificate invalid: not a host certificate";
 			return SSH_ERR_KEY_CERT_INVALID;
 		}
 	} else {
 		if (k->cert->type != SSH2_CERT_TYPE_USER) {
-			*reason = "Certificate invalid: not a user certificate";
+			if (reasonbuf != NULL && reasonlen != 0)
+				(void)snprintf(reasonbuf, reasonlen,
+				    "Certificate purpose constraint failed: "
+				    "user authentication requires a user "
+				    "certificate, but a host certificate was presented");
+			else
+				*reason = "Certificate invalid: not a user certificate";
 			return SSH_ERR_KEY_CERT_INVALID;
 		}
 	}
 	if (verify_time < k->cert->valid_after) {
-		*reason = "Certificate invalid: not yet valid";
+		if (reasonbuf != NULL && reasonlen != 0)
+			(void)snprintf(reasonbuf, reasonlen,
+			    "Certificate validity constraint failed: not yet "
+			    "valid at %s (valid from %s to %s)",
+			    verify_time_s, valid_after_s, valid_before_s);
+		else
+			*reason = "Certificate invalid: not yet valid";
 		return SSH_ERR_KEY_CERT_INVALID;
 	}
 	if (verify_time >= k->cert->valid_before) {
-		*reason = "Certificate invalid: expired";
+		if (reasonbuf != NULL && reasonlen != 0)
+			(void)snprintf(reasonbuf, reasonlen,
+			    "Certificate validity constraint failed: expired "
+			    "at %s (valid from %s to %s)",
+			    verify_time_s, valid_after_s, valid_before_s);
+		else
+			*reason = "Certificate invalid: expired";
 		return SSH_ERR_KEY_CERT_INVALID;
 	}
 	if (k->cert->nprincipals == 0) {
-		*reason = "Certificate lacks principal list";
+		if (reasonbuf != NULL && reasonlen != 0)
+			(void)snprintf(reasonbuf, reasonlen,
+			    "Certificate subject constraint failed: "
+			    "certificate lacks a principal list");
+		else
+			*reason = "Certificate lacks principal list";
 		return SSH_ERR_KEY_CERT_INVALID;
 	}
 	if (name == NULL)
@@ -2486,11 +2529,28 @@ sshkey_cert_check_authority(const struct sshkey *k,
 		}
 	}
 	if (!principal_matches) {
-		*reason = "Certificate invalid: name is not a listed "
-		    "principal";
+		if (reasonbuf != NULL && reasonlen != 0)
+			(void)snprintf(reasonbuf, reasonlen,
+			    "Certificate subject constraint failed: "
+			    "\"%.100s\" is not %s in the certificate "
+			    "principal list", name,
+			    wildcard_pattern ? "matched by a pattern" :
+			    "an exact entry");
+		else
+			*reason = "Certificate invalid: name is not a listed "
+			    "principal";
 		return SSH_ERR_KEY_CERT_INVALID;
 	}
 	return 0;
+}
+
+int
+sshkey_cert_check_authority(const struct sshkey *k,
+    int want_host, int wildcard_pattern, uint64_t verify_time,
+    const char *name, const char **reason)
+{
+	return cert_check_authority(k, want_host, wildcard_pattern, verify_time,
+	    name, reason, NULL, 0);
 }
 
 int
@@ -2507,6 +2567,26 @@ sshkey_cert_check_authority_now(const struct sshkey *k,
 	}
 	return sshkey_cert_check_authority(k, want_host, wildcard_pattern,
 	    (uint64_t)now, name, reason);
+}
+
+int
+sshkey_cert_check_authority_now_ext(const struct sshkey *k,
+    int want_host, int wildcard_pattern, const char *name,
+    char *reason, size_t reasonlen)
+{
+	time_t now;
+
+	if ((now = time(NULL)) < 0) {
+		/* yikes - system clock before epoch! */
+		if (reason != NULL && reasonlen != 0) {
+			(void)snprintf(reason, reasonlen,
+			    "Certificate validity constraint failed: "
+			    "system clock is before the epoch");
+		}
+		return SSH_ERR_KEY_CERT_INVALID;
+	}
+	return cert_check_authority(k, want_host, wildcard_pattern,
+	    (uint64_t)now, name, NULL, reason, reasonlen);
 }
 
 int

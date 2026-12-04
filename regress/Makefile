@@ -87,6 +87,7 @@ LTESTS= 	connect \
 		kextype \
 		cert-hostkey \
 		cert-userkey \
+		cert-ca-constraints \
 		host-expand \
 		keys-command \
 		forward-control \

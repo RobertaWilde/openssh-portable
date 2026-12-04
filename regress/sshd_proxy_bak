@@ -1,0 +1,25 @@
+	StrictModes		no
+	Port			4242
+	AddressFamily		inet
+	ListenAddress		127.0.0.1
+	#ListenAddress		::1
+	PidFile			/home/dev/feedback/uid66782/regress/pidfile
+	LogLevel		DEBUG3
+	AcceptEnv		_XXX_TEST_*
+	AcceptEnv		_XXX_TEST
+	Subsystem	sftp	/home/dev/feedback/uid66782/sftp-server
+	SshdSessionPath		/home/dev/feedback/uid66782/sshd-session
+	SshdAuthPath		/home/dev/feedback/uid66782/sshd-auth
+	PerSourcePenalties	no
+	ModuliFile '/home/dev/feedback/uid66782/moduli'
+StrictModes no
+SecurityKeyProvider /home/dev/feedback/uid66782/regress/misc/sk-dummy/sk-dummy.so
+HostKey /home/dev/feedback/uid66782/regress/ssh-ed25519
+HostKey /home/dev/feedback/uid66782/regress/sk-ssh-ed25519@openssh.com
+HostKey /home/dev/feedback/uid66782/regress/ssh-mldsa44-ed25519
+HostKey /home/dev/feedback/uid66782/regress/ecdsa-sha2-nistp256
+HostKey /home/dev/feedback/uid66782/regress/ecdsa-sha2-nistp384
+HostKey /home/dev/feedback/uid66782/regress/ecdsa-sha2-nistp521
+HostKey /home/dev/feedback/uid66782/regress/sk-ecdsa-sha2-nistp256@openssh.com
+HostKey /home/dev/feedback/uid66782/regress/ssh-rsa
+AuthorizedKeysFile /home/dev/feedback/uid66782/regress/authorized_keys_%u_*

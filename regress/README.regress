@@ -122,6 +122,7 @@ keytype.sh:		login with different key types
 kextype.sh:		login with different key exchange algorithms
 cert-hostkey.sh		certified host keys
 cert-userkey.sh:	certified user keys
+cert-ca-constraints.sh:	user certificate CA constraint enforcement
 host-expand.sh:		expand %h and %n
 keys-command.sh:	authorized keys from command
 forward-control.sh:	sshd control of local and remote forwarding

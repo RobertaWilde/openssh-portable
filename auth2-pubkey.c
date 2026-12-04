@@ -558,6 +558,7 @@ user_cert_trusted_ca(struct passwd *pw, struct sshkey *key,
 {
 	char *ca_fp, *principals_file = NULL;
 	const char *reason;
+	char constraint_reason[256];
 	struct sshauthopt *principals_opts = NULL, *cert_opts = NULL;
 	struct sshauthopt *final_opts = NULL;
 	int r, ret = 0, found_principal = 0, use_authorized_principals;
@@ -602,13 +603,17 @@ user_cert_trusted_ca(struct passwd *pw, struct sshkey *key,
 	}
 	if (use_authorized_principals && principals_opts == NULL)
 		fatal_f("internal error: missing principals_opts");
-	if (sshkey_cert_check_authority_now(key, 0, 0,
-	    use_authorized_principals ? NULL : pw->pw_name, &reason) != 0)
+	if (sshkey_cert_check_authority_now_ext(key, 0, 0,
+	    use_authorized_principals ? NULL : pw->pw_name,
+	    constraint_reason, sizeof(constraint_reason)) != 0) {
+		reason = constraint_reason;
 		goto fail_reason;
+	}
 
 	/* Check authority from options in key and from principals file/cmd */
-	if ((cert_opts = sshauthopt_from_cert(key)) == NULL) {
-		reason = "Invalid certificate options";
+	if ((cert_opts = sshauthopt_from_cert_ext(key,
+	    constraint_reason, sizeof(constraint_reason))) == NULL) {
+		reason = constraint_reason;
 		goto fail_reason;
 	}
 	if (auth_authorise_keyopts(pw, cert_opts, 0,

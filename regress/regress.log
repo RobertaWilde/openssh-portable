@@ -1,0 +1,551 @@
+trace: adding modulifile='/home/dev/feedback/uid66782/moduli' to sshd_config
+Executing: /home/dev/feedback/uid66782/ssh -Q key-plain log /home/dev/feedback/uid66782/regress/log/20261205T003423.774686.ssh.1955856.log
+Executing: /home/dev/feedback/uid66782/ssh -Q key-plain log /home/dev/feedback/uid66782/regress/log/20261205T003423.784154.ssh.1955863.log
+trace: using cached key type ssh-ed25519
+trace: using cached key type sk-ssh-ed25519@openssh.com
+trace: using cached key type ssh-mldsa44-ed25519
+trace: using cached key type ecdsa-sha2-nistp256
+trace: using cached key type ecdsa-sha2-nistp384
+trace: using cached key type ecdsa-sha2-nistp521
+trace: using cached key type sk-ecdsa-sha2-nistp256@openssh.com
+trace: using cached key type ssh-rsa
+Executing: /home/dev/feedback/uid66782/ssh -Q key-plain log /home/dev/feedback/uid66782/regress/log/20261205T003423.879725.ssh.1955914.log
+trace: certified user keys: sign user ed25519 cert
+trace: certified user keys: sign user sk-ssh-ed25519@openssh.com cert
+trace: certified user keys: sign user mldsa44-ed25519 cert
+trace: certified user keys: sign user ecdsa-sha2-nistp256 cert
+trace: certified user keys: sign user ecdsa-sha2-nistp384 cert
+trace: certified user keys: sign user ecdsa-sha2-nistp521 cert
+trace: certified user keys: sign user sk-ecdsa-sha2-nistp256@openssh.com cert
+trace: certified user keys: sign user rsa cert
+trace: certified user keys: ed25519 missing authorized_principals
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003424.055506.ssh.1955982.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003424.067024.sshd.1955986.log
+trace: certified user keys: ed25519 empty authorized_principals
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003424.119165.ssh.1955994.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003424.130593.sshd.1955998.log
+trace: certified user keys: ed25519 wrong authorized_principals
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003424.182795.ssh.1956006.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003424.194292.sshd.1956010.log
+trace: certified user keys: ed25519 correct authorized_principals
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003424.246322.ssh.1956026.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003424.260124.sshd.1956036.log
+trace: certified user keys: ed25519 authorized_principals bad key opt
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003424.318247.ssh.1956103.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003424.330182.sshd.1956116.log
+trace: certified user keys: ed25519 authorized_principals command=false
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003424.384239.ssh.1956148.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003424.397165.sshd.1956153.log
+trace: certified user keys: ed25519 authorized_principals command=true
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost false log /home/dev/feedback/uid66782/regress/log/20261205T003424.453590.ssh.1956164.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003424.465385.sshd.1956168.log
+trace: certified user keys: ed25519 wrong principals key option
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003424.530842.ssh.1956184.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003424.542646.sshd.1956188.log
+trace: certified user keys: ed25519 correct principals key option
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003424.602353.ssh.1956197.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003424.614129.sshd.1956201.log
+trace: certified user keys: sk-ssh-ed25519@openssh.com missing authorized_principals
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_sk-ssh-ed25519@openssh.com -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003424.692800.ssh.1956222.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003424.704442.sshd.1956226.log
+trace: certified user keys: sk-ssh-ed25519@openssh.com empty authorized_principals
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_sk-ssh-ed25519@openssh.com -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003424.762990.ssh.1956234.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003424.774254.sshd.1956238.log
+trace: certified user keys: sk-ssh-ed25519@openssh.com wrong authorized_principals
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_sk-ssh-ed25519@openssh.com -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003424.831143.ssh.1956246.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003424.842076.sshd.1956250.log
+trace: certified user keys: sk-ssh-ed25519@openssh.com correct authorized_principals
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_sk-ssh-ed25519@openssh.com -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003424.899593.ssh.1956258.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003424.912640.sshd.1956262.log
+trace: certified user keys: sk-ssh-ed25519@openssh.com authorized_principals bad key opt
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_sk-ssh-ed25519@openssh.com -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003424.964742.ssh.1956274.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003424.975948.sshd.1956278.log
+trace: certified user keys: sk-ssh-ed25519@openssh.com authorized_principals command=false
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_sk-ssh-ed25519@openssh.com -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003425.033162.ssh.1956286.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003425.044099.sshd.1956290.log
+trace: certified user keys: sk-ssh-ed25519@openssh.com authorized_principals command=true
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_sk-ssh-ed25519@openssh.com -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost false log /home/dev/feedback/uid66782/regress/log/20261205T003425.096214.ssh.1956302.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003425.107354.sshd.1956306.log
+trace: certified user keys: sk-ssh-ed25519@openssh.com wrong principals key option
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_sk-ssh-ed25519@openssh.com -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003425.168196.ssh.1956324.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003425.178917.sshd.1956328.log
+trace: certified user keys: sk-ssh-ed25519@openssh.com correct principals key option
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_sk-ssh-ed25519@openssh.com -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003425.237473.ssh.1956337.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003425.249094.sshd.1956341.log
+trace: certified user keys: mldsa44-ed25519 missing authorized_principals
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_mldsa44-ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003425.322673.ssh.1956367.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003425.334354.sshd.1956371.log
+trace: certified user keys: mldsa44-ed25519 empty authorized_principals
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_mldsa44-ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003425.393959.ssh.1956379.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003425.406330.sshd.1956383.log
+trace: certified user keys: mldsa44-ed25519 wrong authorized_principals
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_mldsa44-ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003425.466492.ssh.1956391.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003425.479109.sshd.1956395.log
+trace: certified user keys: mldsa44-ed25519 correct authorized_principals
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_mldsa44-ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003425.537296.ssh.1956403.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003425.549867.sshd.1956407.log
+trace: certified user keys: mldsa44-ed25519 authorized_principals bad key opt
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_mldsa44-ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003425.605207.ssh.1956417.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003425.617278.sshd.1956421.log
+trace: certified user keys: mldsa44-ed25519 authorized_principals command=false
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_mldsa44-ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003425.676695.ssh.1956429.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003425.688615.sshd.1956433.log
+trace: certified user keys: mldsa44-ed25519 authorized_principals command=true
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_mldsa44-ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost false log /home/dev/feedback/uid66782/regress/log/20261205T003425.745335.ssh.1956443.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003425.757379.sshd.1956447.log
+trace: certified user keys: mldsa44-ed25519 wrong principals key option
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_mldsa44-ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003425.822212.ssh.1956463.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003425.833990.sshd.1956467.log
+trace: certified user keys: mldsa44-ed25519 correct principals key option
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_mldsa44-ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003425.896282.ssh.1956476.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003425.908987.sshd.1956480.log
+trace: certified user keys: ecdsa-sha2-nistp256 missing authorized_principals
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp256 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003425.985270.ssh.1956504.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003425.996502.sshd.1956508.log
+trace: certified user keys: ecdsa-sha2-nistp256 empty authorized_principals
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp256 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003426.066659.ssh.1956516.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003426.079895.sshd.1956520.log
+trace: certified user keys: ecdsa-sha2-nistp256 wrong authorized_principals
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp256 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003426.146395.ssh.1956528.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003426.157603.sshd.1956532.log
+trace: certified user keys: ecdsa-sha2-nistp256 correct authorized_principals
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp256 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003426.223554.ssh.1956540.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003426.234871.sshd.1956544.log
+trace: certified user keys: ecdsa-sha2-nistp256 authorized_principals bad key opt
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp256 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003426.295092.ssh.1956554.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003426.306391.sshd.1956558.log
+trace: certified user keys: ecdsa-sha2-nistp256 authorized_principals command=false
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp256 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003426.373295.ssh.1956566.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003426.384326.sshd.1956570.log
+trace: certified user keys: ecdsa-sha2-nistp256 authorized_principals command=true
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp256 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost false log /home/dev/feedback/uid66782/regress/log/20261205T003426.443798.ssh.1956580.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003426.454947.sshd.1956584.log
+trace: certified user keys: ecdsa-sha2-nistp256 wrong principals key option
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp256 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003426.523866.ssh.1956600.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003426.534624.sshd.1956604.log
+trace: certified user keys: ecdsa-sha2-nistp256 correct principals key option
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp256 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003426.593270.ssh.1956613.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003426.605388.sshd.1956617.log
+trace: certified user keys: ecdsa-sha2-nistp384 missing authorized_principals
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp384 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003426.687338.ssh.1956641.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003426.699867.sshd.1956645.log
+trace: certified user keys: ecdsa-sha2-nistp384 empty authorized_principals
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp384 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003426.767672.ssh.1956653.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003426.782627.sshd.1956657.log
+trace: certified user keys: ecdsa-sha2-nistp384 wrong authorized_principals
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp384 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003426.848536.ssh.1956665.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003426.860499.sshd.1956669.log
+trace: certified user keys: ecdsa-sha2-nistp384 correct authorized_principals
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp384 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003426.928216.ssh.1956677.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003426.940014.sshd.1956681.log
+trace: certified user keys: ecdsa-sha2-nistp384 authorized_principals bad key opt
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp384 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003427.000502.ssh.1956691.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003427.012081.sshd.1956695.log
+trace: certified user keys: ecdsa-sha2-nistp384 authorized_principals command=false
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp384 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003427.076723.ssh.1956703.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003427.089007.sshd.1956707.log
+trace: certified user keys: ecdsa-sha2-nistp384 authorized_principals command=true
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp384 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost false log /home/dev/feedback/uid66782/regress/log/20261205T003427.148691.ssh.1956717.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003427.160981.sshd.1956721.log
+trace: certified user keys: ecdsa-sha2-nistp384 wrong principals key option
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp384 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003427.233200.ssh.1956737.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003427.244841.sshd.1956741.log
+trace: certified user keys: ecdsa-sha2-nistp384 correct principals key option
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp384 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003427.302408.ssh.1956750.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003427.314495.sshd.1956754.log
+trace: certified user keys: ecdsa-sha2-nistp521 missing authorized_principals
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp521 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003427.385936.ssh.1956778.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003427.396561.sshd.1956782.log
+trace: certified user keys: ecdsa-sha2-nistp521 empty authorized_principals
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp521 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003427.455733.ssh.1956790.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003427.467262.sshd.1956794.log
+trace: certified user keys: ecdsa-sha2-nistp521 wrong authorized_principals
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp521 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003427.525219.ssh.1956802.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003427.536320.sshd.1956806.log
+trace: certified user keys: ecdsa-sha2-nistp521 correct authorized_principals
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp521 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003427.594359.ssh.1956814.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003427.605255.sshd.1956818.log
+trace: certified user keys: ecdsa-sha2-nistp521 authorized_principals bad key opt
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp521 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003427.658318.ssh.1956828.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003427.669764.sshd.1956832.log
+trace: certified user keys: ecdsa-sha2-nistp521 authorized_principals command=false
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp521 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003427.727312.ssh.1956840.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003427.739163.sshd.1956844.log
+trace: certified user keys: ecdsa-sha2-nistp521 authorized_principals command=true
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp521 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost false log /home/dev/feedback/uid66782/regress/log/20261205T003427.792819.ssh.1956854.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003427.803966.sshd.1956858.log
+trace: certified user keys: ecdsa-sha2-nistp521 wrong principals key option
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp521 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003427.868070.ssh.1956874.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003427.879469.sshd.1956878.log
+trace: certified user keys: ecdsa-sha2-nistp521 correct principals key option
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp521 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003427.940783.ssh.1956887.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003427.953023.sshd.1956891.log
+trace: certified user keys: sk-ecdsa-sha2-nistp256@openssh.com missing authorized_principals
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_sk-ecdsa-sha2-nistp256@openssh.com -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003428.024824.ssh.1956912.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003428.036320.sshd.1956916.log
+trace: certified user keys: sk-ecdsa-sha2-nistp256@openssh.com empty authorized_principals
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_sk-ecdsa-sha2-nistp256@openssh.com -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003428.092858.ssh.1956924.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003428.104854.sshd.1956928.log
+trace: certified user keys: sk-ecdsa-sha2-nistp256@openssh.com wrong authorized_principals
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_sk-ecdsa-sha2-nistp256@openssh.com -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003428.159561.ssh.1956936.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003428.172566.sshd.1956940.log
+trace: certified user keys: sk-ecdsa-sha2-nistp256@openssh.com correct authorized_principals
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_sk-ecdsa-sha2-nistp256@openssh.com -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003428.228130.ssh.1956948.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003428.240240.sshd.1956952.log
+trace: certified user keys: sk-ecdsa-sha2-nistp256@openssh.com authorized_principals bad key opt
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_sk-ecdsa-sha2-nistp256@openssh.com -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003428.295466.ssh.1956964.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003428.307600.sshd.1956968.log
+trace: certified user keys: sk-ecdsa-sha2-nistp256@openssh.com authorized_principals command=false
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_sk-ecdsa-sha2-nistp256@openssh.com -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003428.363904.ssh.1956976.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003428.376300.sshd.1956980.log
+trace: certified user keys: sk-ecdsa-sha2-nistp256@openssh.com authorized_principals command=true
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_sk-ecdsa-sha2-nistp256@openssh.com -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost false log /home/dev/feedback/uid66782/regress/log/20261205T003428.430509.ssh.1956992.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003428.442385.sshd.1956996.log
+trace: certified user keys: sk-ecdsa-sha2-nistp256@openssh.com wrong principals key option
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_sk-ecdsa-sha2-nistp256@openssh.com -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003428.504456.ssh.1957014.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003428.515602.sshd.1957018.log
+trace: certified user keys: sk-ecdsa-sha2-nistp256@openssh.com correct principals key option
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_sk-ecdsa-sha2-nistp256@openssh.com -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003428.575794.ssh.1957027.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003428.587234.sshd.1957031.log
+trace: certified user keys: rsa missing authorized_principals
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_rsa -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003428.660477.ssh.1957057.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003428.673736.sshd.1957061.log
+trace: certified user keys: rsa empty authorized_principals
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_rsa -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003428.725197.ssh.1957069.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003428.736616.sshd.1957073.log
+trace: certified user keys: rsa wrong authorized_principals
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_rsa -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003428.788628.ssh.1957081.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003428.799630.sshd.1957085.log
+trace: certified user keys: rsa correct authorized_principals
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_rsa -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003428.850951.ssh.1957093.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003428.861806.sshd.1957097.log
+trace: certified user keys: rsa authorized_principals bad key opt
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_rsa -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003428.909756.ssh.1957107.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003428.921041.sshd.1957111.log
+trace: certified user keys: rsa authorized_principals command=false
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_rsa -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003428.972105.ssh.1957119.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003428.982776.sshd.1957123.log
+trace: certified user keys: rsa authorized_principals command=true
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_rsa -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost false log /home/dev/feedback/uid66782/regress/log/20261205T003429.035029.ssh.1957133.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003429.046045.sshd.1957137.log
+trace: certified user keys: rsa wrong principals key option
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_rsa -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003429.103171.ssh.1957153.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003429.114019.sshd.1957157.log
+trace: certified user keys: rsa correct principals key option
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_rsa -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003429.171487.ssh.1957166.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003429.182943.sshd.1957170.log
+trace: certified user keys: ed25519 authorized_keys connect
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003429.252192.ssh.1957193.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003429.263549.sshd.1957197.log
+trace: certified user keys: ed25519 authorized_keys revoked key
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003429.328342.ssh.1957210.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003429.342266.sshd.1957214.log
+trace: certified user keys: ed25519 authorized_keys revoked via KRL
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003429.401098.ssh.1957224.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003429.413348.sshd.1957228.log
+trace: certified user keys: ed25519 authorized_keys empty KRL
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003429.467556.ssh.1957237.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003429.478854.sshd.1957241.log
+trace: certified user keys: sk-ssh-ed25519@openssh.com authorized_keys connect
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_sk-ssh-ed25519@openssh.com -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003429.539549.ssh.1957256.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003429.551274.sshd.1957260.log
+trace: certified user keys: sk-ssh-ed25519@openssh.com authorized_keys revoked key
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_sk-ssh-ed25519@openssh.com -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003429.615058.ssh.1957275.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003429.627256.sshd.1957279.log
+trace: certified user keys: sk-ssh-ed25519@openssh.com authorized_keys revoked via KRL
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_sk-ssh-ed25519@openssh.com -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003429.686025.ssh.1957289.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003429.697295.sshd.1957293.log
+trace: certified user keys: sk-ssh-ed25519@openssh.com authorized_keys empty KRL
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_sk-ssh-ed25519@openssh.com -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003429.755079.ssh.1957302.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003429.767153.sshd.1957306.log
+trace: certified user keys: mldsa44-ed25519 authorized_keys connect
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_mldsa44-ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003429.828730.ssh.1957326.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003429.840252.sshd.1957330.log
+trace: certified user keys: mldsa44-ed25519 authorized_keys revoked key
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_mldsa44-ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003429.896830.ssh.1957343.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003429.908247.sshd.1957347.log
+trace: certified user keys: mldsa44-ed25519 authorized_keys revoked via KRL
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_mldsa44-ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003429.966035.ssh.1957357.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003429.978083.sshd.1957361.log
+trace: certified user keys: mldsa44-ed25519 authorized_keys empty KRL
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_mldsa44-ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003430.034442.ssh.1957370.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003430.046772.sshd.1957374.log
+trace: certified user keys: ecdsa-sha2-nistp256 authorized_keys connect
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp256 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003430.106133.ssh.1957392.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003430.117907.sshd.1957396.log
+trace: certified user keys: ecdsa-sha2-nistp256 authorized_keys revoked key
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp256 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003430.185461.ssh.1957409.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003430.200650.sshd.1957413.log
+trace: certified user keys: ecdsa-sha2-nistp256 authorized_keys revoked via KRL
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp256 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003430.257255.ssh.1957423.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003430.270048.sshd.1957427.log
+trace: certified user keys: ecdsa-sha2-nistp256 authorized_keys empty KRL
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp256 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003430.326623.ssh.1957436.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003430.338826.sshd.1957440.log
+trace: certified user keys: ecdsa-sha2-nistp384 authorized_keys connect
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp384 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003430.395843.ssh.1957458.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003430.407116.sshd.1957462.log
+trace: certified user keys: ecdsa-sha2-nistp384 authorized_keys revoked key
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp384 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003430.461423.ssh.1957475.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003430.473030.sshd.1957479.log
+trace: certified user keys: ecdsa-sha2-nistp384 authorized_keys revoked via KRL
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp384 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003430.528775.ssh.1957489.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003430.540074.sshd.1957493.log
+trace: certified user keys: ecdsa-sha2-nistp384 authorized_keys empty KRL
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp384 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003430.595350.ssh.1957502.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003430.606493.sshd.1957506.log
+trace: certified user keys: ecdsa-sha2-nistp521 authorized_keys connect
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp521 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003430.662664.ssh.1957524.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003430.674317.sshd.1957528.log
+trace: certified user keys: ecdsa-sha2-nistp521 authorized_keys revoked key
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp521 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003430.737338.ssh.1957541.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003430.748719.sshd.1957545.log
+trace: certified user keys: ecdsa-sha2-nistp521 authorized_keys revoked via KRL
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp521 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003430.811641.ssh.1957555.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003430.823439.sshd.1957559.log
+trace: certified user keys: ecdsa-sha2-nistp521 authorized_keys empty KRL
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp521 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003430.885954.ssh.1957568.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003430.897717.sshd.1957572.log
+trace: certified user keys: sk-ecdsa-sha2-nistp256@openssh.com authorized_keys connect
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_sk-ecdsa-sha2-nistp256@openssh.com -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003430.961115.ssh.1957587.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003430.975280.sshd.1957591.log
+trace: certified user keys: sk-ecdsa-sha2-nistp256@openssh.com authorized_keys revoked key
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_sk-ecdsa-sha2-nistp256@openssh.com -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003431.036571.ssh.1957606.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003431.048088.sshd.1957610.log
+trace: certified user keys: sk-ecdsa-sha2-nistp256@openssh.com authorized_keys revoked via KRL
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_sk-ecdsa-sha2-nistp256@openssh.com -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003431.104621.ssh.1957620.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003431.116177.sshd.1957624.log
+trace: certified user keys: sk-ecdsa-sha2-nistp256@openssh.com authorized_keys empty KRL
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_sk-ecdsa-sha2-nistp256@openssh.com -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003431.170564.ssh.1957633.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003431.181358.sshd.1957637.log
+trace: certified user keys: rsa authorized_keys connect
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_rsa -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003431.237557.ssh.1957657.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003431.248361.sshd.1957661.log
+trace: certified user keys: rsa authorized_keys revoked key
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_rsa -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003431.303664.ssh.1957674.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003431.314532.sshd.1957678.log
+trace: certified user keys: rsa authorized_keys revoked via KRL
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_rsa -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003431.382069.ssh.1957688.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003431.394672.sshd.1957692.log
+trace: certified user keys: rsa authorized_keys empty KRL
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_rsa -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003431.460718.ssh.1957701.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003431.471902.sshd.1957705.log
+trace: certified user keys: rsa authorized_keys revoked CA key
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_rsa -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003431.533056.ssh.1957717.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003431.543666.sshd.1957721.log
+trace: certified user keys: authorized_keys CA does not authenticate
+trace: certified user keys: ensure CA key does not authenticate user
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/user_ca_key -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003431.613215.ssh.1957732.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003431.623877.sshd.1957736.log
+trace: certified user keys: ed25519 TrustedUserCAKeys connect
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003431.687217.ssh.1957755.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003431.697793.sshd.1957759.log
+trace: certified user keys: ed25519 TrustedUserCAKeys revoked key
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003431.754736.ssh.1957772.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003431.765358.sshd.1957776.log
+trace: certified user keys: ed25519 TrustedUserCAKeys revoked via KRL
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003431.823991.ssh.1957786.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003431.835105.sshd.1957790.log
+trace: certified user keys: ed25519 TrustedUserCAKeys empty KRL
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003431.892841.ssh.1957799.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003431.903447.sshd.1957803.log
+trace: certified user keys: sk-ssh-ed25519@openssh.com TrustedUserCAKeys connect
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_sk-ssh-ed25519@openssh.com -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003431.967565.ssh.1957818.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003431.981761.sshd.1957822.log
+trace: certified user keys: sk-ssh-ed25519@openssh.com TrustedUserCAKeys revoked key
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_sk-ssh-ed25519@openssh.com -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003432.040855.ssh.1957837.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003432.052543.sshd.1957841.log
+trace: certified user keys: sk-ssh-ed25519@openssh.com TrustedUserCAKeys revoked via KRL
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_sk-ssh-ed25519@openssh.com -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003432.114060.ssh.1957851.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003432.126377.sshd.1957855.log
+trace: certified user keys: sk-ssh-ed25519@openssh.com TrustedUserCAKeys empty KRL
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_sk-ssh-ed25519@openssh.com -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003432.186528.ssh.1957864.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003432.198258.sshd.1957868.log
+trace: certified user keys: mldsa44-ed25519 TrustedUserCAKeys connect
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_mldsa44-ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003432.259486.ssh.1957888.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003432.270620.sshd.1957892.log
+trace: certified user keys: mldsa44-ed25519 TrustedUserCAKeys revoked key
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_mldsa44-ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003432.338722.ssh.1957905.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003432.350228.sshd.1957909.log
+trace: certified user keys: mldsa44-ed25519 TrustedUserCAKeys revoked via KRL
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_mldsa44-ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003432.415769.ssh.1957919.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003432.427596.sshd.1957923.log
+trace: certified user keys: mldsa44-ed25519 TrustedUserCAKeys empty KRL
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_mldsa44-ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003432.492473.ssh.1957932.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003432.504148.sshd.1957936.log
+trace: certified user keys: ecdsa-sha2-nistp256 TrustedUserCAKeys connect
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp256 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003432.571930.ssh.1957954.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003432.583794.sshd.1957958.log
+trace: certified user keys: ecdsa-sha2-nistp256 TrustedUserCAKeys revoked key
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp256 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003432.645590.ssh.1957972.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003432.658738.sshd.1957977.log
+trace: certified user keys: ecdsa-sha2-nistp256 TrustedUserCAKeys revoked via KRL
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp256 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003432.735497.ssh.1957998.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003432.748521.sshd.1958002.log
+trace: certified user keys: ecdsa-sha2-nistp256 TrustedUserCAKeys empty KRL
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp256 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003432.823488.ssh.1958011.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003432.836980.sshd.1958015.log
+trace: certified user keys: ecdsa-sha2-nistp384 TrustedUserCAKeys connect
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp384 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003432.912778.ssh.1958033.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003432.925838.sshd.1958037.log
+trace: certified user keys: ecdsa-sha2-nistp384 TrustedUserCAKeys revoked key
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp384 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003432.992707.ssh.1958050.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003433.006563.sshd.1958054.log
+trace: certified user keys: ecdsa-sha2-nistp384 TrustedUserCAKeys revoked via KRL
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp384 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003433.081655.ssh.1958064.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003433.094784.sshd.1958068.log
+trace: certified user keys: ecdsa-sha2-nistp384 TrustedUserCAKeys empty KRL
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp384 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003433.170054.ssh.1958077.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003433.184319.sshd.1958081.log
+trace: certified user keys: ecdsa-sha2-nistp521 TrustedUserCAKeys connect
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp521 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003433.253660.ssh.1958099.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003433.265283.sshd.1958103.log
+trace: certified user keys: ecdsa-sha2-nistp521 TrustedUserCAKeys revoked key
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp521 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003433.319782.ssh.1958116.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003433.331555.sshd.1958120.log
+trace: certified user keys: ecdsa-sha2-nistp521 TrustedUserCAKeys revoked via KRL
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp521 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003433.392811.ssh.1958130.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003433.406545.sshd.1958134.log
+trace: certified user keys: ecdsa-sha2-nistp521 TrustedUserCAKeys empty KRL
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp521 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003433.470903.ssh.1958145.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003433.482935.sshd.1958149.log
+trace: certified user keys: sk-ecdsa-sha2-nistp256@openssh.com TrustedUserCAKeys connect
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_sk-ecdsa-sha2-nistp256@openssh.com -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003433.547908.ssh.1958166.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003433.560552.sshd.1958170.log
+trace: certified user keys: sk-ecdsa-sha2-nistp256@openssh.com TrustedUserCAKeys revoked key
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_sk-ecdsa-sha2-nistp256@openssh.com -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003433.627287.ssh.1958187.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003433.638298.sshd.1958191.log
+trace: certified user keys: sk-ecdsa-sha2-nistp256@openssh.com TrustedUserCAKeys revoked via KRL
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_sk-ecdsa-sha2-nistp256@openssh.com -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003433.698977.ssh.1958201.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003433.710695.sshd.1958205.log
+trace: certified user keys: sk-ecdsa-sha2-nistp256@openssh.com TrustedUserCAKeys empty KRL
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_sk-ecdsa-sha2-nistp256@openssh.com -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003433.773734.ssh.1958214.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003433.785079.sshd.1958218.log
+trace: certified user keys: rsa TrustedUserCAKeys connect
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_rsa -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003433.847852.ssh.1958238.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003433.859118.sshd.1958242.log
+trace: certified user keys: rsa TrustedUserCAKeys revoked key
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_rsa -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003433.917595.ssh.1958255.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003433.928960.sshd.1958259.log
+trace: certified user keys: rsa TrustedUserCAKeys revoked via KRL
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_rsa -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003433.993442.ssh.1958269.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003434.005039.sshd.1958273.log
+trace: certified user keys: rsa TrustedUserCAKeys empty KRL
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_rsa -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003434.069963.ssh.1958282.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003434.080572.sshd.1958286.log
+trace: certified user keys: rsa TrustedUserCAKeys revoked CA key
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_rsa -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003434.138049.ssh.1958298.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003434.149059.sshd.1958302.log
+trace: certified user keys: TrustedUserCAKeys CA does not authenticate
+trace: certified user keys: ensure CA key does not authenticate user
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/user_ca_key -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003434.218854.ssh.1958313.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003434.229470.sshd.1958317.log
+trace: certified user keys: correct principal auth authorized_keys expect success ed25519
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003434.287112.ssh.1958328.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003434.297928.sshd.1958332.log
+trace: certified user keys: correct principal auth TrustedUserCAKeys expect success ed25519
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003434.358749.ssh.1958344.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003434.370599.sshd.1958348.log
+trace: certified user keys: correct principal auth authorized_keys expect success ed25519
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003434.440112.ssh.1958363.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003434.451487.sshd.1958367.log
+trace: certified user keys: correct principal auth TrustedUserCAKeys expect success ed25519
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003434.512187.ssh.1958379.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003434.523513.sshd.1958383.log
+trace: certified user keys: host-certificate auth authorized_keys expect failure ed25519
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003434.592673.ssh.1958396.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003434.603611.sshd.1958400.log
+trace: certified user keys: host-certificate auth TrustedUserCAKeys expect failure ed25519
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003434.655303.ssh.1958410.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003434.667496.sshd.1958414.log
+trace: certified user keys: wrong principals auth authorized_keys expect failure ed25519
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003434.733150.ssh.1958425.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003434.744838.sshd.1958429.log
+trace: certified user keys: wrong principals auth TrustedUserCAKeys expect failure ed25519
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003434.802181.ssh.1958439.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003434.814495.sshd.1958443.log
+trace: certified user keys: cert not yet valid auth authorized_keys expect failure ed25519
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003434.889144.ssh.1958454.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003434.901161.sshd.1958458.log
+trace: certified user keys: cert not yet valid auth TrustedUserCAKeys expect failure ed25519
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003434.960978.ssh.1958468.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003434.973748.sshd.1958472.log
+trace: certified user keys: cert expired auth authorized_keys expect failure ed25519
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003435.049307.ssh.1958483.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003435.061221.sshd.1958487.log
+trace: certified user keys: cert expired auth TrustedUserCAKeys expect failure ed25519
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003435.119827.ssh.1958497.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003435.131546.sshd.1958501.log
+trace: certified user keys: cert valid interval auth authorized_keys expect success ed25519
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003435.202550.ssh.1958512.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003435.213869.sshd.1958516.log
+trace: certified user keys: cert valid interval auth TrustedUserCAKeys expect success ed25519
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003435.273580.ssh.1958528.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003435.285036.sshd.1958532.log
+trace: certified user keys: wrong source-address auth authorized_keys expect failure ed25519
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003435.351162.ssh.1958545.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003435.361906.sshd.1958549.log
+trace: certified user keys: wrong source-address auth TrustedUserCAKeys expect failure ed25519
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003435.416811.ssh.1958559.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003435.427558.sshd.1958563.log
+trace: certified user keys: force-command auth authorized_keys expect failure ed25519
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003435.497896.ssh.1958574.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003435.508648.sshd.1958578.log
+trace: certified user keys: force-command auth TrustedUserCAKeys expect failure ed25519
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003435.569567.ssh.1958590.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003435.581794.sshd.1958594.log
+trace: certified user keys: empty principals auth authorized_keys expect failure ed25519
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003435.650790.ssh.1958607.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003435.661927.sshd.1958611.log
+trace: certified user keys: empty principals auth TrustedUserCAKeys expect failure ed25519
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003435.721293.ssh.1958621.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003435.734674.sshd.1958625.log
+trace: certified user keys: AuthorizedPrincipalsFile principals auth TrustedUserCAKeys expect success ed25519
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003435.812739.ssh.1958636.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003435.824536.sshd.1958640.log
+trace: certified user keys: AuthorizedPrincipalsFile no principals auth TrustedUserCAKeys expect failure ed25519
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003435.885624.ssh.1958652.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003435.897251.sshd.1958656.log
+trace: certified user keys: principals key option principals auth authorized_keys expect success ed25519
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003435.963596.ssh.1958668.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003435.974228.sshd.1958672.log
+trace: certified user keys: principals key option no principals auth authorized_keys expect failure ed25519
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003436.034340.ssh.1958685.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003436.044899.sshd.1958689.log
+trace: certified user keys: force-command match true auth authorized_keys expect success ed25519
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003436.102519.ssh.1958700.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003436.112937.sshd.1958704.log
+trace: certified user keys: force-command match true auth authorized_keys expect failure ed25519
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003436.175212.ssh.1958717.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003436.186243.sshd.1958721.log
+trace: certified user keys: force-command mismatch 1 auth authorized_keys expect failure ed25519
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003436.247304.ssh.1958734.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003436.257987.sshd.1958738.log
+trace: certified user keys: force-command mismatch 2 auth authorized_keys expect failure ed25519
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003436.315158.ssh.1958749.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003436.326188.sshd.1958753.log
+trace: certified user keys: user ed25519 connect wrong cert
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003436.382947.ssh.1958767.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003436.393606.sshd.1958771.log
+trace: certified user keys: user sk-ssh-ed25519@openssh.com connect wrong cert
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_sk-ssh-ed25519@openssh.com -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003436.447885.ssh.1958783.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003436.459195.sshd.1958787.log
+trace: certified user keys: user mldsa44-ed25519 connect wrong cert
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_mldsa44-ed25519 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003436.500245.ssh.1958800.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003436.510932.sshd.1958804.log
+trace: certified user keys: user ecdsa-sha2-nistp256 connect wrong cert
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp256 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003436.550790.ssh.1958817.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003436.561333.sshd.1958821.log
+trace: certified user keys: user ecdsa-sha2-nistp384 connect wrong cert
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp384 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003436.601175.ssh.1958834.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003436.612230.sshd.1958838.log
+trace: certified user keys: user ecdsa-sha2-nistp521 connect wrong cert
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_ecdsa-sha2-nistp521 -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003436.652661.ssh.1958851.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003436.663303.sshd.1958855.log
+trace: certified user keys: user sk-ecdsa-sha2-nistp256@openssh.com connect wrong cert
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_sk-ecdsa-sha2-nistp256@openssh.com -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003436.704363.ssh.1958867.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003436.715557.sshd.1958871.log
+trace: certified user keys: user rsa connect wrong cert
+Executing: /home/dev/feedback/uid66782/ssh -i /home/dev/feedback/uid66782/regress/cert_user_key_rsa -F /home/dev/feedback/uid66782/regress/ssh_proxy somehost true log /home/dev/feedback/uid66782/regress/log/20261205T003436.760757.ssh.1958884.log
+Executing: /home/dev/feedback/uid66782/sshd -i -f /home/dev/feedback/uid66782/regress/sshd_proxy log /home/dev/feedback/uid66782/regress/log/20261205T003436.772652.sshd.1958888.log
+trace: ok certified user keys

@@ -241,6 +241,7 @@ sshkey_tests(void)
 	struct sshkey *k1 = NULL, *k2 = NULL, *k3 = NULL, *k4 = NULL;
 	struct sshkey *kr = NULL, *kd = NULL, *ke = NULL, *kf = NULL;
 	struct sshbuf *b = NULL;
+	char reason[256];
 
 	TEST_START("new invalid");
 	k1 = sshkey_new(-42);
@@ -502,13 +503,35 @@ sshkey_tests(void)
 	ASSERT_PTR_NE(b, NULL);
 	ASSERT_INT_EQ(sshkey_putb(k1, b), 0);
 	ASSERT_INT_EQ(sshkey_from_blob(sshbuf_ptr(b), sshbuf_len(b), &k3), 0);
+	TEST_DONE();
+
+	TEST_START("certificate purpose constraint reason");
+	ASSERT_INT_EQ(sshkey_cert_check_authority_now_ext(k1, 1, 0,
+	    "estragon", reason, sizeof(reason)), SSH_ERR_KEY_CERT_INVALID);
+	ASSERT_PTR_NE(strstr(reason, "purpose constraint failed"), NULL);
+	ASSERT_PTR_NE(strstr(reason, "host certificate"), NULL);
+	TEST_DONE();
+
+	TEST_START("certificate subject constraint reason");
+	ASSERT_INT_EQ(sshkey_cert_check_authority_now_ext(k1, 0, 0,
+	    "socrates", reason, sizeof(reason)), SSH_ERR_KEY_CERT_INVALID);
+	ASSERT_PTR_NE(strstr(reason, "subject constraint failed"), NULL);
+	ASSERT_PTR_NE(strstr(reason, "socrates"), NULL);
+	TEST_DONE();
+
+	TEST_START("certificate validity constraint reason");
+	k1->cert->valid_before = 1;
+	ASSERT_INT_EQ(sshkey_cert_check_authority_now_ext(k1, 0, 0,
+	    "estragon", reason, sizeof(reason)), SSH_ERR_KEY_CERT_INVALID);
+	ASSERT_PTR_NE(strstr(reason, "validity constraint failed"), NULL);
+	ASSERT_PTR_NE(strstr(reason, "expired"), NULL);
+	TEST_DONE();
 
 	sshkey_free(k1);
 	sshkey_free(k2);
 	sshkey_free(k3);
 	k1 = k2 = k3 = NULL;
 	sshbuf_reset(b);
-	TEST_DONE();
 
 	TEST_START("certify key MLDSA44-ED25519");
 	ASSERT_INT_EQ(sshkey_load_public(

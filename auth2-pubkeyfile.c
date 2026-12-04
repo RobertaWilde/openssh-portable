@@ -309,6 +309,7 @@ auth_check_authkey_line(struct passwd *pw, struct sshkey *key,
 	struct sshkey *found = NULL;
 	struct sshauthopt *keyopts = NULL, *certopts = NULL, *finalopts = NULL;
 	char *key_options = NULL, *fp = NULL;
+	char constraint_reason[256];
 	const char *reason = NULL;
 	int ret = -1;
 
@@ -382,8 +383,9 @@ auth_check_authkey_line(struct passwd *pw, struct sshkey *key,
 	 */
 
 	/* Parse and check options present in certificate */
-	if ((certopts = sshauthopt_from_cert(key)) == NULL) {
-		reason = "Invalid certificate options";
+	if ((certopts = sshauthopt_from_cert_ext(key,
+	    constraint_reason, sizeof(constraint_reason))) == NULL) {
+		reason = constraint_reason;
 		goto cert_fail_reason;
 	}
 	if (auth_authorise_keyopts(pw, certopts, 0,
@@ -404,10 +406,12 @@ auth_check_authkey_line(struct passwd *pw, struct sshkey *key,
 		reason = "Certificate does not contain an authorized principal";
 		goto cert_fail_reason;
 	}
-	if (sshkey_cert_check_authority_now(key, 0, 0,
+	if (sshkey_cert_check_authority_now_ext(key, 0, 0,
 	    keyopts->cert_principals == NULL ? pw->pw_name : NULL,
-	    &reason) != 0)
+	    constraint_reason, sizeof(constraint_reason)) != 0) {
+		reason = constraint_reason;
 		goto cert_fail_reason;
+	}
 
 	verbose("Accepted certificate ID \"%s\" (serial %llu) "
 	    "signed by CA %s %s found at %s",

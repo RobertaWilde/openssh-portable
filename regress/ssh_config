@@ -1,0 +1,22 @@
+Host *
+	Hostname		127.0.0.1
+	HostKeyAlias		localhost-with-alias
+	Port			4242
+	User			dev
+	GlobalKnownHostsFile	/home/dev/feedback/uid66782/regress/known_hosts
+	UserKnownHostsFile	/home/dev/feedback/uid66782/regress/known_hosts
+	PubkeyAuthentication	yes
+	ChallengeResponseAuthentication	no
+	PasswordAuthentication	no
+	BatchMode		yes
+	StrictHostKeyChecking	yes
+	LogLevel		DEBUG3
+SecurityKeyProvider /home/dev/feedback/uid66782/regress/misc/sk-dummy/sk-dummy.so
+IdentityFile /home/dev/feedback/uid66782/regress/ssh-ed25519
+IdentityFile /home/dev/feedback/uid66782/regress/sk-ssh-ed25519@openssh.com
+IdentityFile /home/dev/feedback/uid66782/regress/ssh-mldsa44-ed25519
+IdentityFile /home/dev/feedback/uid66782/regress/ecdsa-sha2-nistp256
+IdentityFile /home/dev/feedback/uid66782/regress/ecdsa-sha2-nistp384
+IdentityFile /home/dev/feedback/uid66782/regress/ecdsa-sha2-nistp521
+IdentityFile /home/dev/feedback/uid66782/regress/sk-ecdsa-sha2-nistp256@openssh.com
+IdentityFile /home/dev/feedback/uid66782/regress/ssh-rsa
